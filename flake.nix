@@ -161,6 +161,7 @@
                 "parallel-eval" # Enables parallel evaluation
               ];
               # Other settings
+              trusted-users = [ "nick" ];
             };
           };
 
