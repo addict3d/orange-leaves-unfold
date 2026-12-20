@@ -15,8 +15,7 @@
     home-manager-unstable.url = "github:nix-community/home-manager";
     home-manager-unstable.inputs.nixpkgs.follows = "nixpkgs";
 
-    nvim.url = "git+file:///Users/nick/Documents/projects/kickstart-nix.nvim";
-    nvim.inputs.nixpkgs.follows = "nixpkgs";
+    nvim.url = "github:addict3d/cautious-barnacle";
   };
 
   outputs =

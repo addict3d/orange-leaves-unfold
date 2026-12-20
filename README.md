@@ -7,6 +7,30 @@ This is fun.
 Goals:
 - Separate system and user levels
 
+## Home Manager news
+
+`home-manager news --flake .` shows all news relevant to this config through
+`$PAGER`, then marks everything as read. Read state is a list of IDs in
+`~/.local/share/home-manager/news-read-ids`.
+
+News only changes when the Home Manager input is updated, so read it as part
+of updating:
+
+1. `nix flake update`
+2. `home-manager build --flake .` — reports how many items are unread.
+3. `home-manager news --flake .` if there are any.
+4. `home-manager switch --flake .`
+
+To clear a large backlog, save it to a file outside this repo and search it
+for modules in use (`git`, `bash`, `direnv`, `darwin`):
+
+```bash
+PAGER=cat home-manager news --flake . > ~/hm-news-$(date +%F).txt
+```
+
+To silence the unread notice, set `news.display = "silent";` in
+`home/nick.nix` (default is `"notify"`).
+
 # originally started with
 
 `nix flake init --template "https://flakehub.com/f/DeterminateSystems/flake-templates/0#nix-darwin"`

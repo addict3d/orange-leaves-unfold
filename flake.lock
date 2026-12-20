@@ -422,25 +422,39 @@
         "type": "github"
       }
     },
+    "nixpkgs_4": {
+      "locked": {
+        "lastModified": 1797460341,
+        "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
     "nvim": {
       "inputs": {
         "gen-luarc": "gen-luarc",
-        "nixpkgs": [
-          "nixpkgs"
-        ]
+        "nixpkgs": "nixpkgs_4"
       },
       "locked": {
-        "lastModified": 1773710014,
-        "narHash": "sha256-5xb6uBx2gVCTx1uontdvbn50dFax2CyH20bTzis89uU=",
-        "ref": "refs/heads/main",
-        "rev": "fed7e053f4a34c8d7622cf8058331adc574ef2d4",
-        "revCount": 120,
-        "type": "git",
-        "url": "file:///Users/nick/Documents/projects/kickstart-nix.nvim"
+        "lastModified": 1797785847,
+        "narHash": "sha256-e9ECICo2gKUV+L4Ues7RWt/Ey7Ph4GuptT7H29VItas=",
+        "owner": "addict3d",
+        "repo": "cautious-barnacle",
+        "rev": "353fe513d0ba602b497d0abc1b720d99ee56c04a",
+        "type": "github"
       },
       "original": {
-        "type": "git",
-        "url": "file:///Users/nick/Documents/projects/kickstart-nix.nvim"
+        "owner": "addict3d",
+        "repo": "cautious-barnacle",
+        "type": "github"
       }
     },
     "root": {

@@ -1,9 +1,7 @@
 # SPDX-License-Identifier: MIT
 
 {
-  config,
   pkgs,
-  lib,
   ...
 }:
 

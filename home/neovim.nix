@@ -4,7 +4,7 @@
 
 {
   home = {
-    packages = [ inputs.nvim.packages.${pkgs.system}.nvim ];
+    packages = [ inputs.nvim.packages.${pkgs.stdenv.hostPlatform.system}.nvim ];
 
     sessionVariables = {
       EDITOR = "nvim";
