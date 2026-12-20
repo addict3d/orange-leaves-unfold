@@ -23,8 +23,6 @@
     ripgrep
   ];
 
-  programs.direnv.enable = true;
-
   # Keyboard, for vim
   system.keyboard.enableKeyMapping = true;
   system.keyboard.remapCapsLockToEscape = true;

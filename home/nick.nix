@@ -11,6 +11,7 @@
     ./docker.nix
     ./git.nix
     ./neovim.nix
+    ./nushell.nix
   ];
 
   # This value determines the Home Manager release that your configuration is
@@ -83,6 +84,10 @@
 
   programs = {
     bat.enable = true;
+    direnv = {
+      enable = true;
+      nix-direnv.enable = true;
+    };
     fd.enable = true;
     gh = {
       enable = true;
