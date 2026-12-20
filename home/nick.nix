@@ -8,6 +8,7 @@
 
   imports = [
     ./bash.nix
+    ./docker.nix
     ./git.nix
     ./neovim.nix
   ];
@@ -83,7 +84,11 @@
   programs = {
     bat.enable = true;
     fd.enable = true;
-    gh.enable = true;
+    gh = {
+      enable = true;
+      settings.git_protocol = "ssh";
+      gitCredentialHelper.enable = false;
+    };
     ripgrep.enable = true;
   };
 }
