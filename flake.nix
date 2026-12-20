@@ -79,23 +79,6 @@
           self.darwinModules.nixConfig
 
           ./darwin/red-Maple.nix
-
-          # In addition to adding modules in the style above, you can also
-          # add modules inline like this. Delete this if unnecessary.
-          (
-            {
-              config,
-              pkgs,
-              lib,
-              ...
-            }:
-            {
-              # Inline nix-darwin configuration
-              system.activationScripts.home-manager.text = "${
-                self.homeConfigurations."${username}@${hostname}".activationPackage
-              }/activate";
-            }
-          )
         ];
       };
 
@@ -174,13 +157,15 @@
         in
         pkgs.mkShellNoCC {
           packages = with pkgs; [
-            # Shell script for applying the nix-darwin configuration.
-            # Run this to apply the configuration in this flake to your macOS system.
+            # Shell script for applying both layers of this flake: the nix-darwin
+            # system configuration, then the standalone Home Manager configuration.
+            # The layers stay independent; this only runs their two commands in order.
             (writeShellApplication {
-              name = "apply-nix-darwin-configuration";
+              name = "apply-nix-configuration";
               runtimeInputs = [
-                # Make the darwin-rebuild package available in the script
+                # Make the darwin-rebuild and home-manager packages available in the script
                 inputs.nix-darwin.packages.${system}.darwin-rebuild
+                inputs.home-manager-unstable.packages.${system}.home-manager
               ];
               text = ''
                 echo "> Applying nix-darwin configuration... ✨"
@@ -188,6 +173,10 @@
                 echo "> Running darwin-rebuild switch as root..."
                 sudo darwin-rebuild switch --flake .
                 echo "> darwin-rebuild switch was successful ✅"
+
+                echo "> Running home-manager switch as $USER..."
+                home-manager switch --flake .
+                echo "> home-manager switch was successful ✅"
 
                 echo "> macOS config was successfully applied 🚀"
               '';

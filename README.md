@@ -7,6 +7,26 @@ This is fun.
 Goals:
 - Separate system and user levels
 
+## Applying the configuration
+
+From this directory:
+
+1. `nix develop`
+2. `apply-nix-configuration`
+
+The script runs `sudo darwin-rebuild switch --flake .` (system layer), then
+`home-manager switch --flake .` (user layer). Either command can also be run
+on its own. Open a new terminal afterwards to pick up shell changes.
+
+Without entering the dev shell first:
+
+```bash
+nix develop -c apply-nix-configuration
+```
+
+With direnv allowed for this directory, the dev shell is already loaded, so
+`apply-nix-configuration` works directly.
+
 ## Home Manager news
 
 `home-manager news --flake .` shows all news relevant to this config through

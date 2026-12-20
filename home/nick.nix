@@ -7,6 +7,7 @@
   home.homeDirectory = "/Users/nick";
 
   imports = [
+    ./bash.nix
     ./git.nix
     ./neovim.nix
   ];
@@ -82,6 +83,7 @@
   programs = {
     bat.enable = true;
     fd.enable = true;
+    gh.enable = true;
     ripgrep.enable = true;
   };
 }
