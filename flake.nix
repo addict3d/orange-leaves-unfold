@@ -168,17 +168,33 @@
                 inputs.home-manager-unstable.packages.${system}.home-manager
               ];
               text = ''
+                # Each layer is switched only when its evaluated store path differs
+                # from the active one. Equal paths mean identical inputs, so there
+                # is nothing to build or activate. To re-run activation anyway
+                # (e.g. to undo drift made outside Nix), run the switch by hand.
                 echo "> Applying nix-darwin configuration... ✨"
 
-                echo "> Running darwin-rebuild switch as root..."
-                sudo darwin-rebuild switch --flake .
-                echo "> darwin-rebuild switch was successful ✅"
+                want=$(nix eval --raw ".#darwinConfigurations.${hostname}.system.outPath")
+                have=$(readlink /run/current-system || true)
+                if [ "$want" = "$have" ]; then
+                  echo "> nix-darwin system is unchanged, skipping switch ⏭️"
+                else
+                  echo "> Running darwin-rebuild switch as root..."
+                  sudo darwin-rebuild switch --flake .
+                  echo "> darwin-rebuild switch was successful ✅"
+                fi
 
-                echo "> Running home-manager switch as $USER..."
-                home-manager switch --flake .
-                echo "> home-manager switch was successful ✅"
+                want=$(nix eval --raw '.#homeConfigurations."${username}@${hostname}".activationPackage.outPath')
+                have=$(readlink -f "$HOME/.local/state/home-manager/gcroots/current-home" || true)
+                if [ "$want" = "$have" ]; then
+                  echo "> home-manager generation is unchanged, skipping switch ⏭️"
+                else
+                  echo "> Running home-manager switch as $USER..."
+                  home-manager switch --flake .
+                  echo "> home-manager switch was successful ✅"
+                fi
 
-                echo "> macOS config was successfully applied 🚀"
+                echo "> macOS config is up to date 🚀"
               '';
             })
 
