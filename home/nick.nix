@@ -12,6 +12,7 @@
     ./git.nix
     ./neovim.nix
     ./nushell.nix
+    ./shell-prompt.nix
   ];
 
   # This value determines the Home Manager release that your configuration is
